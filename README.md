@@ -1,217 +1,210 @@
-# OrangeHRM Automation Framework
- 
-UI automation framework built using Selenium WebDriver with Java.  
+# 🚀 OrangeHRM Automation Suite
 
-Implements Page Object Model, TestNG execution, reporting, logging, retry logic, and data-driven testing.
- 
+<div align="center">
+
+**Complete Testing Solution | UI + API Automation**
+
+[![Java](https://img.shields.io/badge/Java-17%2B-blue.svg)](https://www.oracle.com/java/)
+[![Selenium](https://img.shields.io/badge/Selenium-4.15%2B-green.svg)](https://www.selenium.dev/)
+[![REST%20Assured](https://img.shields.io/badge/REST%20Assured-5.3%2B-lightgrey.svg)](https://rest-assured.io/)
+[![TestNG](https://img.shields.io/badge/TestNG-7.8%2B-red.svg)](https://testng.org/)
+[![Maven](https://img.shields.io/badge/Maven-3.9%2B-orange.svg)](https://maven.apache.org/)
+
+</div>
+
 ---
- 
-## Tech Stack
- 
-- Java
 
-- Selenium WebDriver
+## 📋 Table of Contents
 
-- TestNG
+* Overview
+* Tech Stack
+* UI Automation Framework
+* API Automation Framework
+* Getting Started
+* Reporting
 
-- Maven
-
-- Extent Reports
-
-- Log4j
-
-- Apache POI
-
-- WebDriverManager
- 
 ---
- 
-## Project Structure
- 
+
+## 🎯 Overview
+
+This repository contains two automation frameworks:
+
+1. UI Automation (Selenium)
+2. API Automation (REST Assured)
+
+---
+
+## 🛠️ Tech Stack
+
+Languages: Java
+UI: Selenium WebDriver, WebDriverManager
+API: REST Assured, Hamcrest
+Runner: TestNG
+Build: Maven
+Reporting: Extent Reports
+Logging: Log4j
+Data: Apache POI
+
+---
+
+## 🖥️ UI Automation Framework
+
+### Project Structure
+
 orangehrm-automation/
- 
-src/main/java/
-
-- base/
-
-  - BaseTest.java
-
-- pages/
-
-  - LoginPage.java
-
-  - DashboardPage.java
-
-  - PIMPage.java
-
-- utilities/
-
-  - DriverFactory.java
-
-  - ConfigReader.java
-
-  - WaitUtils.java
-
-  - ScreenshotUtil.java
-
-  - ExtentManager.java
-
-  - RetryAnalyzer.java
-
-  - TestListener.java
-
-  - ExcelUtil.java
-
-  - DataProviders.java
- 
-src/test/java/
-
-- tests/
-
-  - LoginTest.java
-
-  - E2ETest.java
- 
-src/test/resources/
-
-- config.properties
-
-- testdata.xlsx
-
-- log4j2.xml
-
-- testng.xml
- 
+src/main/java/base/BaseTest.java
+src/main/java/pages/LoginPage.java
+src/main/java/pages/DashboardPage.java
+src/main/java/pages/PIMPage.java
+src/main/java/utilities/...
+src/test/java/tests/LoginTest.java
+src/test/java/tests/E2ETest.java
+src/test/resources/config.properties
+src/test/resources/testdata.xlsx
+src/test/resources/testng.xml
 reports/
 
-pom.xml
-
-README.md
- 
 ---
- 
-## Setup
- 
-Prerequisites:
 
-- Java installed
-
-- Maven installed
-
-- Chrome browser installed
- 
-Install dependencies:
+### Setup
 
 mvn clean install
- 
-Run tests:
-
 mvn test
- 
-OR run:
 
-testng.xml
- 
 ---
- 
-## Configuration
- 
-File: src/test/resources/config.properties
- 
+
+### Configuration
+
 url=https://opensource-demo.orangehrmlive.com/
-
 username=Admin
-
 password=admin123
-
 browser=chrome
- 
+
 ---
- 
-## Test Data
- 
-File: src/test/resources/testdata.xlsx  
 
-Sheet: login
- 
-username | password  
+### Test Coverage
 
-Admin    | admin123  
- 
+Login → validate, login, verify
+E2E → login → PIM → add employee
+
 ---
- 
-## Test Coverage
- 
-Login:
 
-- Validate login elements
+### Assertions
 
-- Perform login
+Element visibility
+Page validation
+URL validation
 
-- Verify dashboard
- 
-End-to-End:
-
-- Login
-
-- Navigate to PIM
-
-- Add employee
-
-- Verify creation
- 
 ---
- 
-## Assertions
- 
-- Element visibility
 
-- Page validation
+### Reporting
 
-- URL validation
+reports/report.html
+screenshots on failure
 
-- Login verification
- 
 ---
- 
-## Reporting
- 
-reports/report.html  
 
-reports/<testname>.png
- 
+### Retry
+
+Retry count = 2
+
 ---
- 
-## Retry
- 
-- Retry count: 2
 
-- Implemented using TestNG retry analyzer
- 
+### Parallel
+
+methods, thread-count=2
+
 ---
- 
-## Logging
- 
-- Console logging enabled
- 
+
+## 🔌 API Automation Framework
+
+### Structure
+
+src/test/java/api/tests/PostCRUDTest.java
+
 ---
- 
-## Parallel Execution
- 
-Configured in testng.xml:
 
-parallel="methods"
+### Base Details
 
-thread-count="2"
- 
+Base URL: https://jsonplaceholder.typicode.com
+Endpoint: /posts
+
 ---
- 
-## Framework Design
- 
-- Page Object Model
 
-- Utility-based structure
+### CRUD
 
-- Config-driven execution
+POST → create
+GET → read
+PUT → update
+PATCH → partial
+DELETE → delete
+
+---
+
+### Validations
+
+Status codes
+Response body
+Hamcrest assertions
+
+---
+
+### Notes
+
+Mock API
+No persistence
+POST returns fake ID
+
+---
+
+### Run
+
+mvn clean test
+mvn test -Dtest=PostCRUDTest
+
+---
+
+## 🚀 Getting Started
+
+git clone <repo>
+cd project
+mvn clean install
+
+---
+
+## 📊 Reporting
+
+UI → Extent Reports
+API → TestNG default
+
+---
+
+## 📈 Comparison
+
+UI → full framework
+API → learning setup
+
+---
+
+## 🤝 Contributing
+
+Fork → Branch → Commit → Push → PR
+
+---
+
+## 📝 License
+
+Educational use
+
+---
+
+## 🙏 Credits
+
 OrangeHRM
- 
+JSONPlaceholder
+Selenium
+REST Assured
+
+---
+
+⭐ Star if useful
